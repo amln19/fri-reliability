@@ -1,0 +1,22 @@
+{
+  "route_file": "/v2v/roundabout_loop.json",
+  "approach_xy": [
+    0.18083741799096062,
+    0.18924531825083532
+  ],
+  "clear_xy": [
+    0.7762027978897095,
+    1.9795873165130615
+  ],
+  "corridor_half_width_m": 0.33,
+  "vehicle_id": "utav04",
+  "map_id": "roundabout",
+  "route_id": "roundabout_lap",
+  "max_speed_mps": 1.0,
+  "clear_delay_s": 0.3,
+  "go_window_s": 0.8,
+  "geometry_reviewed": true,
+  "advisory_only": true,
+  "geometry_note": "Operator confirmed rear clearance at the upper-right bend for one staged pass. utav04 parks beyond the bend during the merge. Approach moved 0.20 m forward along the loop before the merge path so the stationary car begins upstream. Staged run observed up to 0.313 m lateral deviation before the clearance marker. Clearance marker kept for the retry.",
+  "jump_check_speed_mps": 0.3
+}

@@ -1,0 +1,144 @@
+{
+  "calibration_cases": 300,
+  "matched_passes": 50,
+  "received_packets": 3497,
+  "complete_timing_records": 45,
+  "alpha": 0.05,
+  "age_cutoff_s": 0.2,
+  "delay_spread_s": {
+    "pass_to_receipt_s": {
+      "mean": 0.05356262632,
+      "sd": 0.033454925597308754,
+      "min": 0.000993643,
+      "max": 0.107078512
+    },
+    "added_delay_s": {
+      "mean": 0.14876251272,
+      "sd": 0.08461878142810311,
+      "min": 0.008295462,
+      "max": 0.274608839
+    }
+  },
+  "policies": {
+    "Fixed": {
+      "margin_s": {
+        "fresh": 0.3,
+        "stale": 0.3
+      },
+      "calibration_coverage": {
+        "fresh": {
+          "cases": 217,
+          "covered": 216
+        },
+        "stale": {
+          "cases": 83,
+          "covered": 82
+        }
+      },
+      "passes": 50,
+      "mean_advisory_s": 0.50232513904,
+      "mean_advisory_by_age_s": {
+        "fresh": 0.46219333819999997,
+        "stale": 0.5959660076666666
+      },
+      "signed_error_coverage": {
+        "fresh": {
+          "cases": 30,
+          "covered": 30
+        },
+        "stale": {
+          "cases": 15,
+          "covered": 15
+        }
+      },
+      "mean_modeled_time_to_motion_s": 0.62396513904,
+      "max_modeled_time_to_motion_s": 0.7933276709999999,
+      "mean_modeled_separation_m": 0.3938642,
+      "min_modeled_separation_m": 0.20638,
+      "near_conflict_flag": 0,
+      "stop_flag": 0,
+      "collision_flag": 0,
+      "modeled_attempts": 50
+    },
+    "Pooled": {
+      "margin_s": {
+        "fresh": 0.1898,
+        "stale": 0.1898
+      },
+      "calibration_coverage": {
+        "fresh": {
+          "cases": 217,
+          "covered": 212
+        },
+        "stale": {
+          "cases": 83,
+          "covered": 74
+        }
+      },
+      "passes": 50,
+      "mean_advisory_s": 0.39212513904,
+      "mean_advisory_by_age_s": {
+        "fresh": 0.3519933382,
+        "stale": 0.48576600766666667
+      },
+      "signed_error_coverage": {
+        "fresh": {
+          "cases": 30,
+          "covered": 30
+        },
+        "stale": {
+          "cases": 15,
+          "covered": 13
+        }
+      },
+      "mean_modeled_time_to_motion_s": 0.51376513904,
+      "max_modeled_time_to_motion_s": 0.6831276709999999,
+      "mean_modeled_separation_m": 0.2946842,
+      "min_modeled_separation_m": 0.10719999999999999,
+      "near_conflict_flag": 7,
+      "stop_flag": 0,
+      "collision_flag": 0,
+      "modeled_attempts": 50
+    },
+    "Age-aware": {
+      "margin_s": {
+        "fresh": 0.1633,
+        "stale": 0.2466
+      },
+      "calibration_coverage": {
+        "fresh": {
+          "cases": 217,
+          "covered": 208
+        },
+        "stale": {
+          "cases": 83,
+          "covered": 80
+        }
+      },
+      "passes": 50,
+      "mean_advisory_s": 0.39061513904,
+      "mean_advisory_by_age_s": {
+        "fresh": 0.3254933382,
+        "stale": 0.5425660076666666
+      },
+      "signed_error_coverage": {
+        "fresh": {
+          "cases": 30,
+          "covered": 29
+        },
+        "stale": {
+          "cases": 15,
+          "covered": 15
+        }
+      },
+      "mean_modeled_time_to_motion_s": 0.51225513904,
+      "max_modeled_time_to_motion_s": 0.739927671,
+      "mean_modeled_separation_m": 0.2933252,
+      "min_modeled_separation_m": 0.09850000000000003,
+      "near_conflict_flag": 6,
+      "stop_flag": 1,
+      "collision_flag": 0,
+      "modeled_attempts": 51
+    }
+  }
+}

@@ -1,0 +1,63 @@
+# Envelope in base_link from the robot model, including the steered front wheels.
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      footprint: "[[0.27, 0.17], [0.27, -0.17], [-0.20, -0.17], [-0.20, 0.17]]"
+
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      footprint: "[[0.27, 0.17], [0.27, -0.17], [-0.20, -0.17], [-0.20, 0.17]]"
+      footprint_padding: 0.04
+      inflation_layer:
+        inflation_radius: 0.40
+
+controller_server:
+  ros__parameters:
+    controller_plugins: ["FollowPath", "MergeArc"]
+    general_goal_checker:
+      xy_goal_tolerance: 0.12
+      yaw_goal_tolerance: 0.20
+    FollowPath:
+      vx_max: 0.25
+      vx_min: -0.15
+    MergeArc:
+      plugin: "nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController"
+      desired_linear_vel: 0.18
+      lookahead_dist: 0.22
+      use_velocity_scaled_lookahead_dist: false
+      use_rotate_to_heading: false
+      allow_reversing: false
+      use_collision_detection: true
+      max_allowed_time_to_collision_up_to_carrot: 1.0
+      regulated_linear_scaling_min_speed: 0.10
+      min_approach_linear_velocity: 0.08
+      approach_velocity_scaling_dist: 0.30
+
+planner_server:
+  ros__parameters:
+    SmacPlannerHybrid:
+      allow_unknown: false
+      lookup_table_size: 7.0
+      tolerance: 0.05
+      cost_penalty: 4.0
+      reverse_penalty: 2.0
+
+velocity_smoother:
+  ros__parameters:
+    max_velocity: [0.25, 0.0, 1.5]
+    min_velocity: [-0.15, 0.0, -1.5]
+
+collision_monitor:
+  ros__parameters:
+    polygons: ["BorderStop", "FootprintApproach"]
+    BorderStop:
+      type: "polygon"
+      action_type: "stop"
+      points: "[[0.30, 0.19], [0.30, -0.19], [-0.23, -0.19], [-0.23, 0.19]]"
+      min_points: 2
+      visualize: true
+      polygon_pub_topic: "roundabout_border_stop"
+      enabled: true
+    FootprintApproach:
+      min_points: 2

@@ -1,0 +1,21 @@
+{
+  "route_file": "roundabout_loop.json",
+  "approach_xy": [
+    -0.02265000343322754,
+    0.2068086862564087
+  ],
+  "clear_xy": [
+    0.7746052145957947,
+    0.4501885175704956
+  ],
+  "corridor_half_width_m": 0.3,
+  "vehicle_id": "utav04",
+  "map_id": "roundabout",
+  "route_id": "roundabout_lap",
+  "max_speed_mps": 0.3,
+  "clear_delay_s": 0.3,
+  "go_window_s": 0.8,
+  "geometry_reviewed": false,
+  "advisory_only": true,
+  "geometry_note": "Operator-selected map clicks. Route order checked; physical whole-vehicle rear clearance not yet verified."
+}

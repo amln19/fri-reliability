@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# Uses the existing ROS image; starts no navigation, joystick, or motor driver.
+set -euo pipefail
+here="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+if [[ $# -lt 2 ]]; then
+  echo "Usage: bash scripts/v2v/run PEER_WIFI_IP tx|rx|monitor|advisor|capture|merge --private-domain DOMAIN [options]" >&2
+  exit 2
+fi
+peer="$1"
+shift
+log_dir="$here/../../data/v2v_logs"
+mkdir -p "$log_dir"
+extra=()
+entrypoint=bridge.py
+image=airfield-pkg-ut_automata:latest
+mode="$1"
+if [[ "$mode" == advisor ]]; then
+  entrypoint=pass_advisor.py
+  shift
+elif [[ "$mode" == capture ]]; then
+  entrypoint=capture_points.py
+  shift
+elif [[ "$mode" == merge ]]; then
+  entrypoint=merge_to_nav2.py
+  image=airfield-pkg-av_navigation:latest
+  shift
+fi
+if [[ "$mode" == rx || "$mode" == advisor ]]; then
+  has_log=false
+  for arg in "$@"; do
+    if [[ "$arg" == --log || "$arg" == --log=* ]]; then
+      has_log=true
+      break
+    fi
+  done
+  if [[ "$has_log" == false ]]; then
+    if [[ "$mode" == rx ]]; then
+      extra=(--log /logs/received.jsonl)
+    else
+      extra=(--log /logs/pass_advice.jsonl)
+    fi
+  fi
+fi
+exec docker run --rm -i --network host --ipc host --user "$(id -u):$(id -g)" \
+  --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges \
+  -e HOME=/tmp -e PYTHONDONTWRITEBYTECODE=1 \
+  -e ROS_STATIC_PEERS="$peer" -e ROS_AUTOMATIC_DISCOVERY_RANGE=SUBNET \
+  -v "$here:/v2v:ro" -v "$log_dir:/logs:rw" \
+  --entrypoint /bin/bash "$image" \
+  -lc 'source /opt/ros/jazzy/setup.bash; exec python3 "$@"' bash "/v2v/$entrypoint" "$@" "${extra[@]}"
